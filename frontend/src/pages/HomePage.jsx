@@ -86,7 +86,7 @@ export default function HomePage() {
                         <button type="submit">Rechercher</button>
                     </form>
 
-                    <div className="hero-stats">
+                    {stats.artisans > 0 && <div className="hero-stats">
                         <div className="stat-card glass-panel">
                             <span className="stat-icon" aria-hidden="true">🧑‍🔧</span>
                             <span className="stat-value">{stats.artisans}</span>
@@ -104,7 +104,7 @@ export default function HomePage() {
                             <span className="stat-value">{stats.note ? `${stats.note.toFixed(1)}/5` : "—"}</span>
                             <span className="stat-label">Note moyenne</span>
                         </div>
-                    </div>
+                    </div>}
                 </Container>
             </section>
 
@@ -175,8 +175,8 @@ export default function HomePage() {
                     <div className="feature-card glass-panel">
                         <span className="feature-icon" aria-hidden="true">✅</span>
                         <div>
-                            <h3>Artisans référencés par l'équipe</h3>
-                            <p>Chaque fiche est ajoutée et vérifiée par l'équipe Trouve Ton Artisan.</p>
+                            <h3>Fiches artisans détaillées</h3>
+                            <p>Métier, ville, note et présentation : les fiches de cette démonstration sont fictives.</p>
                         </div>
                     </div>
                 </section>

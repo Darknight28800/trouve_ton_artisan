@@ -10,9 +10,8 @@ export default function Footer() {
                 <Link to="/cookies">Cookies</Link>
             </p>
             <p className="site-footer-info">
-                28800 Sancheville<br />
-                France<br />
-                +33 6 58 16 86 89
+                Projet de démonstration : artisans et avis fictifs.<br />
+                Réalisé par <a href="https://kaylowsphere.com">Kaylow Sphere</a>
             </p>
         </footer>
     );

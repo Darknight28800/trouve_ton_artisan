@@ -269,4 +269,15 @@ body.public-theme.category-theme {
     }
 }
 
-
+/* Bandeau « projet de démonstration », affiché sur toutes les pages publiques */
+.demo-banner {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 10px 20px;
+    background: #a5f3fc;
+    color: #04050a;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}

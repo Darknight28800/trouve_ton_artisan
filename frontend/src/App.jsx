@@ -45,6 +45,11 @@ function AppShell() {
   return (
     <div className="page-shell">
       {!isAdmin && <div className="halo-drift" aria-hidden="true" />}
+      {!isAdmin && (
+        <p className="demo-banner" role="note">
+          Projet de démonstration : les artisans sont fictifs et aucune demande n'est traitée.
+        </p>
+      )}
       {!isAdmin && <Header />}
 
       <main className="page-content">
