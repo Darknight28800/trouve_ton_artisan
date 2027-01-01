@@ -1,5 +1,5 @@
 import { useState } from "react";
-import api from "../services/api";
+import api, { DEMO } from "../services/api";
 import { useNavigate, Link } from "react-router-dom";
 import "../styles/pages/AdminLogin.scss";
 
@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
             navigate("/admin/messages"); // ou /admin selon ton routing
         } catch (err) {
             console.error(err);
-            setError("Identifiants incorrects");
+            setError(DEMO ? "L'espace admin est désactivé dans la démonstration." : "Identifiants incorrects");
         }
     };
 

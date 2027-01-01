@@ -60,7 +60,7 @@ export default function LegalAccessibility() {
             <p>
                 Si vous rencontrez une difficulté d'accès à un contenu ou une fonctionnalité du
                 site, vous pouvez nous en informer à l'adresse{" "}
-                <a href="mailto:sphereweb.28@gmail.com">sphereweb.28@gmail.com</a> afin
+                <a href="mailto:david.antoina@kaylowsphere.com">david.antoina@kaylowsphere.com</a> afin
                 que nous puissions vous orienter vers une solution accessible et améliorer le
                 site.
             </p>

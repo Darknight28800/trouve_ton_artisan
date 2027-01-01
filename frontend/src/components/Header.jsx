@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/components/header.scss";
-import api from "../services/api";
+import api, { DEMO } from "../services/api";
 
 export default function Header() {
     const [open, setOpen] = useState(false);          // Menu burger
@@ -26,6 +26,7 @@ export default function Header() {
 
     return (
         <header className="header">
+            <div className="header-inner">
 
             {/* Logo */}
             <div className="header_logo">
@@ -64,8 +65,8 @@ export default function Header() {
                     </Link>
                 ))}
 
-                {/* MENU ADMIN */}
-                <div className="admin-menu">
+                {/* MENU ADMIN (masqué en démonstration : il a besoin du serveur) */}
+                {!DEMO && <div className="admin-menu">
                     <button
                         className="admin-btn"
                         onClick={() => setAdminOpen(!adminOpen)}
@@ -82,7 +83,7 @@ export default function Header() {
                             <Link to="/admin" onClick={() => { setAdminOpen(false); setOpen(false); }}>Dashboard</Link>
                         </div>
                     )}
-                </div>
+                </div>}
             </nav>
 
             {/* Burger menu */}
@@ -92,6 +93,7 @@ export default function Header() {
                 <span></span>
             </div>
 
+            </div>
         </header>
     );
 }

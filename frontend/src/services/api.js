@@ -1,7 +1,13 @@
 import axios from "axios";
+import { demoAdapter } from "./demo";
+
+// Mode démonstration : données fictives intégrées, aucun serveur nécessaire.
+// Pour utiliser la vraie API, mettre VITE_DEMO=false (et VITE_API_URL) au moment du build.
+export const DEMO = import.meta.env.VITE_DEMO !== "false";
 
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL || "http://localhost:5001/api",
+    ...(DEMO && { adapter: demoAdapter }),
 });
 
 // 🔐 Ajout automatique du token dans toutes les requêtes

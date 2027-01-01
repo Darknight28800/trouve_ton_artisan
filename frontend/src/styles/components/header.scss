@@ -283,24 +283,15 @@
 /* =========================
     MOBILE
 ========================= */
-@media (max-width: 780px) {
+@media (max-width: 1000px) {
     .header {
         padding: 15px 20px;
 
         .header-inner {
             flex-wrap: wrap;
             gap: 15px;
-
-            justify-content: center;
-            flex-direction: column;
-            align-items: center;
         }
 
-
-        .header_logo {
-            justify-content: center;
-            width: 100%;
-        }
 
         .header_search {
             order: 3;
@@ -330,6 +321,7 @@
 
         /* NAV MOBILE */
         &__nav {
+            order: 4;
             width: 100%;
 
             display: none;

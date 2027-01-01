@@ -157,7 +157,7 @@ export default function HomePage() {
 
                         <div className="step glass-panel">
                             <span className="number">4</span>
-                            <p>Une réponse sera apportée sous 48h.</p>
+                            <p>L'artisan reçoit la demande et vous répond.</p>
                         </div>
                     </div>
                 </section>

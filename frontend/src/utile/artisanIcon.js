@@ -21,6 +21,7 @@ const ICONS = {
     "bijoutier": "💍",
     "couturier": "🧵",
     "ferronier": "⚒️",
+    "ferronnier": "⚒️",
     "ébéniste": "🪑",
     "céramiste": "🏺",
 

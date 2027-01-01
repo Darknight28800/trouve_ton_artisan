@@ -1,7 +1,7 @@
 import Container from "../components/Container";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import api from "../services/api";
+import api, { DEMO } from "../services/api";
 
 export default function ContactPage() {
     const [sent, setSent] = useState(false);
@@ -63,6 +63,12 @@ export default function ContactPage() {
                 </p>
             )}
 
+            {DEMO && !sent && (
+                <p className="contact-target">
+                    Démonstration : ce formulaire n'envoie et n'enregistre rien.
+                </p>
+            )}
+
             {!sent ? (
                 <form onSubmit={handleSubmit}>
                     <label htmlFor="contact-nom" className="sr-only">Votre nom</label>
@@ -83,7 +89,11 @@ export default function ContactPage() {
                     <button type="submit">Envoyer</button>
                 </form>
             ) : (
-                <p className="success">Votre message a bien été envoyé.</p>
+                <p className="success">
+                    {DEMO
+                        ? "Démonstration terminée : votre message n'a été ni envoyé ni enregistré."
+                        : "Votre message a bien été envoyé."}
+                </p>
             )}
         </Container>
     );

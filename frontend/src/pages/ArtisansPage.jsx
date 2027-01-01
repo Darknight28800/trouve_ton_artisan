@@ -5,6 +5,10 @@ import Container from "../components/Container";
 import { useLocation } from "react-router-dom";
 import { searchArtisans, getArtisans } from "../services/api";
 
+// "Châteaudun" → "chateaudun"
+const simplifier = (texte) =>
+    texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 export default function ArtisansPage() {
     const [artisans, setArtisans] = useState([]);
     const [categories, setCategories] = useState([]);
@@ -62,15 +66,13 @@ export default function ArtisansPage() {
                 // Recherche par mot-clé
                 if (searchParam) {
                     data = await searchArtisans(searchParam);
-                    setSearch(searchParam);
                 } else {
                     data = await getArtisans();
                 }
 
-                // Filtrage par catégorie depuis l'URL
-                if (categorieParam) {
-                    setCategorieId(categorieParam);
-                }
+                // Recherche et catégorie suivent toujours l'URL
+                setSearch(searchParam || "");
+                setCategorieId(categorieParam || "");
 
                 setArtisans(data);
             } catch (error) {
@@ -89,7 +91,9 @@ export default function ArtisansPage() {
 
     // Filtrage local
     const filtered = artisans.filter((a) => {
-        const matchSearch = a.nom.toLowerCase().includes(search.toLowerCase());
+        // La recherche porte sur le nom, la ville et le métier, sans tenir compte des accents
+        const texte = simplifier(`${a.nom} ${a.ville || ""} ${a.Specialite?.nom || ""}`);
+        const matchSearch = texte.includes(simplifier(search.trim()));
         const matchCat = categorieId ? a.Specialite?.Categorie?.id == categorieId : true;
         const matchSpe = specialiteId ? a.Specialite?.id == specialiteId : true;
         return matchSearch && matchCat && matchSpe;
